@@ -56,7 +56,7 @@ K=3, R=1/2 컨볼루션 인코더와 Soft-decision 비터비 디코더를 Verilo
 
 ## 3. Top Level Block Diagram
 
-![Top Level Block Diagram](docs/top_block_diagram.png)
+![Top Level Block Diagram](top_block_diagram.png)
 
 - **Control Path** : `viterbi_fsm`이 디코더 각 모듈의 동작 순서를 정합니다.
 - **Data Path** : `conv_encoder → LLR 변환 → viterbi_bmu → viterbi_bm_sel → acs → viterbi_path → conv_Display`
@@ -97,7 +97,7 @@ K=3, R=1/2 컨볼루션 인코더와 Soft-decision 비터비 디코더를 Verilo
 
 ## 5. 디코더 제어 FSM (`viterbi_fsm`)
 
-![viterbi_fsm](docs/viterbi_fsm.png)
+![viterbi_fsm](viterbi_fsm.png)
 
 | 상태 | 출력 | 다음 상태 |
 |---|---|---|
@@ -114,14 +114,6 @@ K=3, R=1/2 컨볼루션 인코더와 Soft-decision 비터비 디코더를 Verilo
 
 한 쌍당 약 16클럭, 3쌍 처리에 약 50클럭(0.5 µs)이 걸립니다.
 
-<details>
-<summary>화면 상태 (conv_Display)</summary>
-
-![display state](docs/display_state.png)
-
-</details>
-
-<br>
 
 ## 6. Data Path 예시 (입력 110, 오류 ON)
 
